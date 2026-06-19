@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TraumaMaster Design Tokens
+   Palette: deep clinical ink, warm off-white, medical blue/cyan
+   ============================================================ */
+:root {
+  --color-ink: #0b1220;
+  --color-ink-2: #121b2e;
+  --color-ink-3: #1a2540;
+  --color-paper: #f4f2ec;
+  --color-paper-dim: #c9c6bd;
+  --color-steel: #8893a6;
+  --color-steel-dim: #5c6679;
+  --color-clinical-blue: #2f6fed;
+  --color-clinical-blue-dim: #1f4fb0;
+  --color-cyan-trace: #4fd1c5;
+  --color-alert-amber: #e8a33d;
+  --color-critical: #e15554;
+
+  --font-display: "Fraunces", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-ink-3: var(--color-ink-3);
+  --color-paper: var(--color-paper);
+  --color-paper-dim: var(--color-paper-dim);
+  --color-steel: var(--color-steel);
+  --color-steel-dim: var(--color-steel-dim);
+  --color-clinical-blue: var(--color-clinical-blue);
+  --color-clinical-blue-dim: var(--color-clinical-blue-dim);
+  --color-cyan-trace: var(--color-cyan-trace);
+  --color-alert-amber: var(--color-alert-amber);
+  --color-critical: var(--color-critical);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scan: scan 2.8s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(-46%);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(46%);
+    opacity: 0.55;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-clinical-blue);
+  color: var(--color-paper);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-3);
+  border-radius: 8px;
+  border: 2px solid var(--color-ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-steel-dim);
+}
+
+/* Visible keyboard focus, accessible by default */
+:focus-visible {
+  outline: 2px solid var(--color-cyan-trace);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Reusable utility layers */
+@layer components {
+  .surface-card {
+    background: color-mix(in srgb, var(--color-ink-2) 100%, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .hairline {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .glass {
+    background: rgba(18, 27, 46, 0.55);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
